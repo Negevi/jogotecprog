@@ -63,7 +63,6 @@ void Ranking::gravar() const {
 }
 
 void Ranking::registrar(const std::string& nome, int pontos) {
-
     Pontuacao ranking;
     ranking.nomeJogador = nome;
     ranking.pontosFinais = pontos;

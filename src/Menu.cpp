@@ -6,9 +6,9 @@
 Menu::Menu(Jogo* pJogo)
     : pJogo(pJogo), selecionada(0), multiplayer(false), ativo(true), fase(0),cavEsq(NULL),cavDir(NULL),fundo(NULL)
 {
-    cavEsq = new SingleFrameAnimation("../assets/Background/cavaleiro_esquerda.png", CoordF(0.f,250.f), CoordF(280.f,300.f), 1.0);
-    cavDir = new SingleFrameAnimation("../assets/Background/cavaleiro_direita.png", CoordF(560.f,250.f), CoordF(280.f,300.f), 1.0);
-    fundo = new SingleFrameAnimation("../assets/Background/plano_de_fundo.png", CoordF(0.f,0.f), CoordF(800.f,600.f), 1.0);
+    cavEsq = new SingleFrameAnimation("assets/Background/cavaleiro_esquerda.png", CoordF(0.f,250.f), CoordF(280.f,300.f), 1.0);
+    cavDir = new SingleFrameAnimation("assets/Background/cavaleiro_direita.png", CoordF(560.f,250.f), CoordF(280.f,300.f), 1.0);
+    fundo = new SingleFrameAnimation("assets/Background/plano_de_fundo.png", CoordF(0.f,0.f), CoordF(800.f,600.f), 1.0);
     opcao.push_back("Iniciar Fase 1");
     opcao.push_back("Iniciar Fase 2");
     opcao.push_back("Ver Ranking");
@@ -129,11 +129,15 @@ void Menu::desenhar() {
 }
 
 std::string Menu::pedirNome(const std::string& titulo) {
+
     sf::Font* fonte = pGG->getFont();
     std::string nome = "";
+
+    bool flag = false;
  
     sf::Text textoTitulo;
     sf::Text textoNome;
+
     if (fonte != NULL) {
         textoTitulo.setFont(*fonte);
         textoTitulo.setString(titulo);
@@ -157,12 +161,16 @@ std::string Menu::pedirNome(const std::string& titulo) {
             }
  
             if (evento.type == sf::Event::TextEntered) {
-                if (evento.text.unicode == 8) {            // Backspace
+                if (evento.text.unicode == 8) {            // Remove
                     if (!nome.empty()) nome.pop_back();
                 }
-                else if (evento.text.unicode == 13) {       // Enter
-                    if (nome.empty()) nome = "JogadorDesconhecido";
-                    return nome;
+                else if (evento.text.unicode == 13) {       // Enter       
+                    if(flag) {
+                        if (nome.empty()) nome = "JogadorDesconhecido";
+                        return nome;
+                    }
+                    else
+                        flag = true; // GAMBIARRA FEITA P APRESENTAR! REMOVER DEPOIS!
                 }
                 else if (evento.text.unicode >= 32 && evento.text.unicode < 127) {
                     if (nome.size() < 12)                    // limite de tamanho

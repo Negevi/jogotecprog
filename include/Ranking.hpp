@@ -18,7 +18,7 @@ class Ranking {
         void ordenar();
 
     public:
-        Ranking(const std::string& arquivo = "../ranking.txt");
+        Ranking(const std::string& arquivo = "ranking.txt");
         ~Ranking();
 
         void ler();                                          

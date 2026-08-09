@@ -14,7 +14,7 @@ namespace Personagens {
             Entidades::Projetil* projetil;  // Um projetil somente. Reutilizada apos expirar
         public:
             Morte(CoordF position, int hp = 500, float velocidade = 10.0f, int vontadeDeMatar = 30, int valorPontos = 500);
-            ~Morte();
+            ~Morte();   
     
             void executar();
             void salvar();

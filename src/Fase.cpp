@@ -33,8 +33,8 @@ Fase::Fase():pGC(Gerenciadores::GerenciadorColisoes::getInstance()),Max_inimBich
 
     }
 
-    telaVitoria = new SingleFrameAnimation("../assets/Background/telaGanhou.png",CoordF(0.f,0.f),CoordF(800.f,600.f),1.0);
-    telaDerrota = new SingleFrameAnimation("../assets/Background/telaDerrota.png",CoordF(0.f,0.f),CoordF(800.f,600.f),1.0);
+    telaVitoria = new SingleFrameAnimation("assets/Background/telaGanhou.png",CoordF(0.f,0.f),CoordF(800.f,600.f),1.0);
+    telaDerrota = new SingleFrameAnimation("assets/Background/telaDerrota.png",CoordF(0.f,0.f),CoordF(800.f,600.f),1.0);
 }
 
 Fase::~Fase(){

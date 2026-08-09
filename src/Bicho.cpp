@@ -42,8 +42,8 @@ namespace Personagens {
     }
 
     void Bicho::initialize() {
-        this->sprite.addNewAnimation(Animation_ID::idle, "../assets/Bicho/ATTACK.png", 8);
-        this->sprite.addNewAnimation(Animation_ID::walk, "../assets/Bicho/WALK.png", 8);
+        this->sprite.addNewAnimation(Animation_ID::idle, "assets/Bicho/ATTACK.png", 8);
+        this->sprite.addNewAnimation(Animation_ID::walk, "assets/Bicho/WALK.png", 8);
     }
 
     void Bicho::danificar(Jogador* pJog){

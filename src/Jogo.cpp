@@ -13,7 +13,7 @@ using namespace Personagens;
  
 Jogo::Jogo() : pGerenciadorGrafico(Gerenciadores::GerenciadorGrafico::getInstance()),pJ1(NULL),pJ2(NULL),pFase1(NULL),pFase2(NULL),
 pGC(Gerenciadores::GerenciadorColisoes::getInstance()),
-ranking("../ranking.txt"),nomeJ1("JogadorDeconhecido1"),nomeJ2("JogadorDeconhecido2"){
+ranking("ranking.txt"),nomeJ1("JogadorDeconhecido1"),nomeJ2("JogadorDeconhecido2"){
     srand((unsigned)time(NULL));
     
     executar(); }
@@ -51,7 +51,7 @@ void Jogo::executar() {
     }
 
         if(fase == 1) {
-        // Pede o(s) nome(s) antes de comecar a fase 1
+
         nomeJ1 = pMenu->pedirNome("Jogador 1, digite seu nome:");
         if (!pGerenciadorGrafico->windowopen()) return; // fechou na tela de nome
 

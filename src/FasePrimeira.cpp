@@ -31,7 +31,7 @@ using namespace Personagens;
 namespace Fases{
  
 FasePrimeira::FasePrimeira():Fase(),max_inim_Demonio(4),max_obst_Espinhos(4),background(NULL){
-    background = new SingleFrameAnimation("../assets/Background/background.png",CoordF(0.f,0.f),CoordF(800.f,600.f),1.0);
+    background = new SingleFrameAnimation("assets/Background/background.png",CoordF(0.f,0.f),CoordF(800.f,600.f),1.0);
     
 }
  
